@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hakkımızda | Orion Robotics</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+
+<header class="navbar">
+        <a href="index.html" class="logo" style="text-decoration: none; color: inherit;">
+            <span class="logo-icon">#</span>
+            <span class="logo-text"> 22532V</span>
+        </a>
+            <div class="hamburger">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">ANA SAYFA</a></li>
+                <li><a href="about.html">HAKKIMIZDA</a></li>
+                <li><a href="robots.html">ROBOTLAR</a></li>
+                <li><a href="contact.html">İLETİŞİM</a></li>
+            </ul>
+        </nav>
+    </header>
+
+        <section class="about-page">
+    <div class="about-hero">
+        <h1>Hakkımızda</h1>
+    </div>
+    
+    <div class="about-container">
+        <div class="about-content">
+            <div class="about-header-wrapper">
+                <div class="about-text-side">
+                    <h2>Biz Kimiz?</h2>
+                    <p>
+                        <strong>Orion Robotics</strong>, 2016 yılında robotik kültürünü içselleştirmiş, teknolojiye yön verme tutkusuyla bir araya gelmiş yetenekli bireyler tarafından kurulmuştur. <strong>Vizyon Koleji Bahçeşehir Kampüsü</strong>’nü ulusal ve uluslararası arenalarda temsil eden ekibimiz, VEX Robotics yarışmalarında aktif rol almaktadır.
+                    </p>
+                </div>
+                <div class="school-logo">
+                    <img src="vizyon-koleji-logo.png" alt="Vizyon Koleji Logosu">
+                </div>
+            </div>
+
+            <p>
+                İsmimizi, gökyüzünün her iki yarım küresinden de çıplak gözle görülebilen nadir takımyıldızlarından biri olan <strong>Orion</strong>’dan alıyoruz. Bu evrensel görünürlüğü vizyonumuzun temeline yerleştirerek, sadece yerel değil, küresel ölçekte bir mühendislik anlayışı benimsiyoruz.
+            </p>
+            
+            <p>
+                Bizim için bir robot inşa etmek, yalnızca mekanik parçaları bir araya getirmekten ibaret değildir. Her projemizde; karmaşık problemleri analitik yöntemlerle çözmeyi, stratejik oyun planları geliştirmeyi ve takım ruhuyla inovasyon yaratmayı hedefliyoruz.
+            </p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>17</h3>
+                    <p>ÖĞRENCİ</p>
+                </div>
+                <div class="stat-card">
+                    <h3>2</h3>
+                    <p>MENTOR</p>
+                </div>
+                <div class="stat-card">
+                    <h3>#22532V</h3>
+                    <p>Takım Numarası</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <footer class="footer">
+        </footer>
+
+<script>
+    const hamburger = document.querySelector(".hamburger");
+    const navMenu = document.querySelector("nav ul");
+
+    hamburger.addEventListener("click", () => {
+        navMenu.classList.toggle("active");
+    });
+
+    document.querySelectorAll("nav ul li a").forEach(n => n.addEventListener("click", () => {
+        navMenu.classList.remove("active");
+    }));
+</script>
+    </body>
+</html>

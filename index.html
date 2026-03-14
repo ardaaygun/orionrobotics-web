@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orion Robotics</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+
+<header class="navbar">
+        <a href="index.html" class="logo" style="text-decoration: none; color: inherit;">
+            <span class="logo-icon">#</span>
+            <span class="logo-text"> 22532V</span>
+        </a>
+            
+            
+        </div>
+    <div class="hamburger">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">ANA SAYFA</a></li>
+                <li><a href="about.html">HAKKIMIZDA</a></li>
+                <li><a href="robots.html">ROBOTLAR</a></li>
+                <li><a href="contact.html">İLETİŞİM</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>ORION ROBOTICS</h1>
+            <p>Orion Robotics, Vizyon Koleji Bahçeşehir kampüsü öğrencilerinden oluşan ve bu alanda tecrübeli mentörlerden oluşan bir robotik takımıdır. </p>
+            <a href="about.html" class="btn">DAHA FAZLA</a>
+        </div>
+    </section>
+<footer class="footer">
+        <div class="footer-container">
+            <div class="footer-left">
+                <div class="footer-logo">
+                    
+                    <span class="logo-text">ORION ROBOTICS</span>
+                </div>
+                <p>Takımımızı daha yakından tanımak için bizi sosyal medaydan takip etmeyi unutmayın! </p>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/orionrobotics/">Instagram</a>
+                    <a href="ttps://www.youtube.com/@Orionrobotic">YouTube</a>
+                 
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Sayfalar</h3>
+                <ul>
+                    <li><a href="index.html">Ana Sayfa</a></li>
+                    <li><a href="about.html">Hakkımızda</a></li>
+                    <li><a href="robots.html">Robotlar</a></li>
+                    <li><a href="contact.html">Iletişim</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h3>İletişim</h3>
+                <p>✉️ orionrobotics@vizyonkoleji.k12.tr
+                </p>
+                <p>📍 İstanbul, Türkiye</p>
+            </div>
+        </div>
+
+        <div class="footer-legal">
+            <h4>YASAL BİLGİLER</h4>
+            <p> © 2026 <strong>Orion Robotics</strong> | Vizyon Koleji Bahçeşehir Kampüsü Robotik Takımı. Tüm Hakları Saklıdır.</p>
+            <p><strong>Adres:</strong> Bahçeşehir 2. Kısım Mahallesi Pazartürk Caddesi, Ebru Sokağı No: 4/1, 34488 Başakşehir/İstanbul</p>
+        </div>
+    </footer>
+<script>
+    const hamburger = document.querySelector(".hamburger");
+    const navMenu = document.querySelector("nav ul");
+
+    hamburger.addEventListener("click", () => {
+        navMenu.classList.toggle("active");
+    });
+
+    document.querySelectorAll("nav ul li a").forEach(n => n.addEventListener("click", () => {
+        navMenu.classList.remove("active");
+    }));
+</script>
+
+</body>
+</html>
