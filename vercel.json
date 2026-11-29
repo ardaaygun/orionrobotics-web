@@ -1,0 +1,11 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/about", "destination": "/#hakkimizda", "permanent": true },
+    { "source": "/robots", "destination": "/#koleksiyon", "permanent": true },
+    { "source": "/contact", "destination": "/#iletisim", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+  ]
+}
