@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=35">
+  <link rel="stylesheet" href="style.css?v=38">
 </head>
 <body class="is-loading">
 
@@ -49,7 +49,8 @@
       <li><a href="#hakkimizda"><em>02</em>Hakkımızda</a></li>
       <li><a href="#takimlar"><em>03</em>Takımlarımız</a></li>
       <li><a href="#koleksiyon"><em>04</em>Robotlarımız</a></li>
-      <li><a href="#iletisim"><em>05</em>İletişim</a></li>
+      <li><a href="#galeri"><em>05</em>Galeri</a></li>
+      <li><a href="#iletisim"><em>06</em>İletişim</a></li>
     </ul>
     <div class="menu__foot">
       <a href="https://www.instagram.com/orionrobotics/" target="_blank" rel="noopener">Instagram</a>
@@ -202,11 +203,36 @@
       </div>
     </section>
 
+    <!-- ============ GALLERY ============ -->
+    <section class="gallery section" id="galeri">
+      <div class="container">
+        <div class="gallery__head reveal">
+          <p class="eyebrow">04 — Galeri</p>
+          <h2 class="h2">Sahadan <span class="accent">kareler.</span></h2>
+          <p class="muted"><span lang="en">Override</span> sezonundan anlar.</p>
+        </div>
+
+        <div class="gal reveal" aria-roledescription="carousel" aria-label="Fotoğraf galerisi">
+          <div class="gal__stage">
+            <div class="gal__slides"></div>
+            <button class="gal__nav gal__nav--prev arrow" aria-label="Önceki fotoğraf"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="gal__nav gal__nav--next arrow" aria-label="Sonraki fotoğraf"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+            <div class="gal__meta">
+              <span class="gal__count"><b class="gal__idx">01</b> / <span class="gal__total">13</span></span>
+              <button class="gal__play" aria-label="Otomatik geçişi durdur"><span></span></button>
+            </div>
+            <div class="gal__progress"><span></span></div>
+          </div>
+          <div class="gal__strip" role="list"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ CONTACT ============ -->
     <section class="contact section" id="iletisim">
       <div class="container">
         <div class="contact__head reveal">
-          <p class="eyebrow">04 — İletişim</p>
+          <p class="eyebrow">05 — İletişim</p>
           <h2 class="h2">Bize <span class="accent">ulaşın.</span></h2>
           <p class="muted">Takımımızı daha yakından tanımak için sosyal medyadan takip etmeyi unutmayın.</p>
         </div>
@@ -242,6 +268,15 @@
     </section>
   </main>
 
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Fotoğraf" hidden>
+    <img class="lightbox__img" alt="">
+    <button class="lightbox__close" aria-label="Kapat">×</button>
+    <button class="lightbox__nav lightbox__nav--prev arrow" aria-label="Önceki fotoğraf"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="lightbox__nav lightbox__nav--next arrow" aria-label="Sonraki fotoğraf"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <span class="lightbox__count"></span>
+  </div>
+
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
     <div class="container footer__top">
@@ -253,6 +288,7 @@
         <li><a href="#hakkimizda">Hakkımızda</a></li>
         <li><a href="#takimlar">Takımlarımız</a></li>
         <li><a href="#koleksiyon">Robotlarımız</a></li>
+        <li><a href="#galeri">Galeri</a></li>
         <li><a href="#iletisim">İletişim</a></li>
       </ul>
       <ul class="footer__links">
@@ -268,6 +304,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=10" defer></script>
+  <script src="script.js?v=14" defer></script>
 </body>
 </html>

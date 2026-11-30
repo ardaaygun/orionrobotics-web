@@ -152,6 +152,7 @@
   /* ---------- Robot garage ---------- */
   const robots = {
     vex: [
+      { name: "Override", season: "2026 – 2027", year: "26", img: "assets/override-2026.webp?v=3", series: "VEX V5RC", photo: true },
       { name: "Push Back", season: "2025 – 2026", year: "25", img: "assets/robot-v52.webp", series: "VEX V5RC · 22532V" },
       { name: "Tower Takeover", season: "2019 – 2020", year: "19", img: "assets/2021v1.webp", series: "VEX Robotics Competition" },
       { name: "Turning Point", season: "2018 – 2019", year: "18", img: "assets/2020v1.webp", series: "VEX Robotics Competition" },
@@ -189,6 +190,7 @@
     $(".show__year").textContent = r.year;
     const img = $(".show__img");
     img.src = r.img;
+    img.classList.toggle("is-photo", !!r.photo);
     img.alt = `${r.name} robotu (${r.season})`;
     thumbs.querySelectorAll(".thumb").forEach((t, i) => {
       t.classList.toggle("is-active", i === index);
@@ -197,6 +199,7 @@
   };
 
   const buildThumbs = () => {
+    thumbs.style.setProperty("--n", robots[series].length);
     thumbs.innerHTML = robots[series].map((r, i) => `
       <button class="thumb" role="listitem" data-i="${i}">
         <img src="${r.img}" alt="" loading="lazy">
@@ -247,7 +250,7 @@
   let garageVisible = false;
   new IntersectionObserver(([e]) => (garageVisible = e.isIntersecting), { threshold: 0.4 }).observe(show);
   document.addEventListener("keydown", (e) => {
-    if (!garageVisible || body.classList.contains("menu-open")) return;
+    if (!garageVisible || body.classList.contains("menu-open") || !document.querySelector(".lightbox").hidden) return;
     if (e.key === "ArrowRight") go(index + 1, 1);
     if (e.key === "ArrowLeft") go(index - 1, -1);
   });
@@ -265,6 +268,139 @@
 
   buildThumbs();
   paint();
+
+  /* ---------- Gallery (auto-rotating) ---------- */
+  const gal = document.querySelector(".gal");
+  if (gal) {
+    const N = 13;
+    const pad2 = (n) => String(n).padStart(2, "0");
+    const photos = Array.from({ length: N }, (_, i) => ({
+      src: `assets/gallery/${pad2(i + 1)}.webp`,
+      thumb: `assets/gallery/t${pad2(i + 1)}.webp`,
+    }));
+    const DURATION = 4500;
+    const stage = gal.querySelector(".gal__stage");
+    const slidesEl = gal.querySelector(".gal__slides");
+    const strip = gal.querySelector(".gal__strip");
+    const bar = gal.querySelector(".gal__progress span");
+    const idxEl = gal.querySelector(".gal__idx");
+    gal.querySelector(".gal__total").textContent = pad2(N);
+    bar.style.setProperty("--dur", `${DURATION / 1000}s`);
+
+    const slides = photos.map((p, i) => {
+      const d = document.createElement("div");
+      d.className = "gal__slide";
+      d.innerHTML = `<div class="bg"></div><img alt="Orion Robotics Override sezonu fotoğrafı ${i + 1}" ${i ? 'loading="lazy"' : ""}>`;
+      slidesEl.appendChild(d);
+      return d;
+    });
+    const load = (i) => {
+      const d = slides[i];
+      if (d.dataset.loaded) return;
+      d.dataset.loaded = "1";
+      d.querySelector("img").src = photos[i].src;
+      d.querySelector(".bg").style.backgroundImage = `url("${photos[i].src}")`;
+    };
+    strip.innerHTML = photos.map((p, i) =>
+      `<button class="gal__thumb" role="listitem" data-i="${i}" aria-label="Fotoğraf ${i + 1}"><img src="${p.thumb}" alt="" loading="lazy"></button>`).join("");
+    const thumbsEls = [...strip.children];
+
+    let cur = -1, timer = 0, paused = reduce, hovering = false, inView = false;
+    const show = (i) => {
+      i = (i + N) % N;
+      load(i); load((i + 1) % N);
+      slides.forEach((d, k) => d.classList.toggle("is-active", k === i));
+      thumbsEls.forEach((t, k) => t.classList.toggle("is-active", k === i));
+      const t = thumbsEls[i];
+      strip.scrollTo({ left: t.offsetLeft - strip.clientWidth / 2 + t.clientWidth / 2, behavior: cur < 0 ? "auto" : "smooth" });
+      idxEl.textContent = pad2(i + 1);
+      cur = i;
+      restart();
+    };
+    const running = () => !paused && !hovering && inView && !lbOpen();
+    const restart = () => {
+      clearTimeout(timer);
+      bar.classList.remove("is-running");
+      void bar.offsetWidth;
+      if (!running()) return;
+      bar.classList.add("is-running");
+      timer = setTimeout(() => show(cur + 1), DURATION);
+    };
+    const setPaused = (v) => {
+      paused = v;
+      gal.classList.toggle("is-paused", v);
+      gal.querySelector(".gal__play").setAttribute("aria-label", v ? "Otomatik geçişi başlat" : "Otomatik geçişi durdur");
+      restart();
+    };
+    gal.classList.toggle("is-paused", paused);
+
+    gal.querySelector(".gal__nav--prev").addEventListener("click", (e) => { e.stopPropagation(); show(cur - 1); });
+    gal.querySelector(".gal__nav--next").addEventListener("click", (e) => { e.stopPropagation(); show(cur + 1); });
+    gal.querySelector(".gal__play").addEventListener("click", (e) => { e.stopPropagation(); setPaused(!paused); });
+    thumbsEls.forEach((t) => t.addEventListener("click", () => show(+t.dataset.i)));
+    if (window.matchMedia("(hover: hover)").matches) {
+      stage.addEventListener("mouseenter", () => { hovering = true; restart(); });
+      stage.addEventListener("mouseleave", () => { hovering = false; restart(); });
+    }
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; restart(); }, { threshold: 0.35 }).observe(stage);
+
+    let gx = null;
+    stage.addEventListener("touchstart", (e) => (gx = e.touches[0].clientX), { passive: true });
+    stage.addEventListener("touchend", (e) => {
+      if (gx === null) return;
+      const dx = e.changedTouches[0].clientX - gx;
+      gx = null;
+      if (Math.abs(dx) > 45) { dx < 0 ? show(cur + 1) : show(cur - 1); e.preventDefault(); }
+    });
+
+    // lightbox
+    const lb = document.querySelector(".lightbox");
+    const lbImg = lb.querySelector(".lightbox__img");
+    const lbCount = lb.querySelector(".lightbox__count");
+    let li = 0;
+    function lbOpen() { return !lb.hidden; }
+    const lbShow = (i) => {
+      li = (i + N) % N;
+      lbImg.src = photos[li].src;
+      lbImg.alt = `Orion Robotics Override sezonu fotoğrafı ${li + 1}`;
+      lbCount.textContent = `${pad2(li + 1)} / ${pad2(N)}`;
+    };
+    const openLb = (i) => {
+      lbShow(i);
+      lb.hidden = false;
+      body.style.overflow = "hidden";
+      requestAnimationFrame(() => lb.classList.add("is-open"));
+      restart();
+      lb.querySelector(".lightbox__close").focus();
+    };
+    const closeLb = () => {
+      lb.classList.remove("is-open");
+      setTimeout(() => { lb.hidden = true; }, 250);
+      body.style.overflow = "";
+      show(li);
+    };
+    stage.addEventListener("click", () => openLb(cur));
+    lb.querySelector(".lightbox__close").addEventListener("click", closeLb);
+    lb.querySelector(".lightbox__nav--prev").addEventListener("click", (e) => { e.stopPropagation(); lbShow(li - 1); });
+    lb.querySelector(".lightbox__nav--next").addEventListener("click", (e) => { e.stopPropagation(); lbShow(li + 1); });
+    lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+    document.addEventListener("keydown", (e) => {
+      if (!lbOpen()) return;
+      if (e.key === "Escape") closeLb();
+      if (e.key === "ArrowRight") lbShow(li + 1);
+      if (e.key === "ArrowLeft") lbShow(li - 1);
+    });
+    let lx = null;
+    lb.addEventListener("touchstart", (e) => (lx = e.touches[0].clientX), { passive: true });
+    lb.addEventListener("touchend", (e) => {
+      if (lx === null) return;
+      const dx = e.changedTouches[0].clientX - lx;
+      lx = null;
+      if (Math.abs(dx) > 45) dx < 0 ? lbShow(li + 1) : lbShow(li - 1);
+    });
+
+    show(0);
+  }
 
   /* ---------- Footer year ---------- */
   document.querySelector(".year").textContent = new Date().getFullYear();
