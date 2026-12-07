@@ -153,7 +153,7 @@
   const robots = {
     vex: [
       { name: "Override", season: "2026 – 2027", year: "26", img: "assets/override-2026.webp?v=3", series: "VEX V5RC", photo: true },
-      { name: "Push Back", season: "2025 – 2026", year: "25", img: "assets/robot-v52.webp", series: "VEX V5RC · 22532V" },
+      { name: "Push Back", season: "2025 – 2026", year: "25", img: "assets/pushback-2025.webp?v=2", series: "VEX V5RC · 22532V", photo: true },
       { name: "Tower Takeover", season: "2019 – 2020", year: "19", img: "assets/2021v1.webp", series: "VEX Robotics Competition" },
       { name: "Turning Point", season: "2018 – 2019", year: "18", img: "assets/2020v1.webp", series: "VEX Robotics Competition" },
       { name: "In The Zone", season: "2017 – 2018", year: "17", img: "assets/2018v1.webp", series: "VEX Robotics Competition" },
@@ -268,6 +268,118 @@
 
   buildThumbs();
   paint();
+
+  /* ---------- Awards: trophy showroom (data from VEX Events) ---------- */
+  const awardsEl = document.querySelector(".aw");
+  if (awardsEl) {
+    const awards = [
+      { name: "Innovate Award", team: "22532V", program: "VEX V5", game: "Override", season: "2026 – 2027",
+        event: "VEX V5 Robotics Türkiye × İstinye Üniversitesi: Sezon Açılış Turnuvası" },
+      { name: "Design Award", team: "22533V", program: "VEX IQ", game: "Level Up", season: "2026 – 2027",
+        event: "VEX IQ Robotics Türkiye × Özel Sezin Okulu: Sezon Açılış Turnuvası" },
+      { name: "Excellence Award", team: "22532V", program: "VEX V5", game: "Push Back", season: "2025 – 2026",
+        event: "Istanbul VEX V5 European Open Event", qual: "Bölge Şampiyonası vizesi" },
+      { name: "Design Award", team: "22532V", program: "VEX V5", game: "Push Back", season: "2025 – 2026",
+        event: "VEX V5 Robotics Competition Türkiye Championship", worlds: true },
+      { name: "Tournament Champions", team: "22532V", program: "VEX V5", game: "Push Back", season: "2025 – 2026",
+        event: "2026 VEX V5RC Baykar Fen Lisesi Scrimmage" },
+      { name: "Tournament Finalists", team: "22532V", program: "VEX V5", game: "Push Back", season: "2025 – 2026",
+        event: "Istanbul VEX V5 European Open Event", qual: "Bölge Şampiyonası vizesi" },
+    ];
+
+    const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    // Trophy photos (PNG, plates blanked). Positions are % of the image; font sizes in container width units.
+    const TROPHY = {
+      "VEX V5": { img: "assets/trophy-v5.png", award: { x: 49.47, y: 71.46, w: 44, fs: 4.3 }, season: { x: 49.47, y: 84.1, w: 36, fs: 3.9 } },
+      "VEX IQ": { img: "assets/trophy-iq.png", award: { x: 50.07, y: 72.71, w: 40, fs: 5.8 }, season: { x: 50.07, y: 88.15, w: 30, fs: 4.1 } },
+    };
+    const plateText = (a) => {
+      const w = a.name.toUpperCase().split(" ");
+      return `${esc(w[0])}<br>${esc(w.slice(1).join(" "))}`;
+    };
+    const trophyHTML = (a) => {
+      const t = TROPHY[a.program];
+      const pos = (p) => `left:${p.x}%;top:${p.y}%;width:${p.w}%;font-size:${p.fs}cqw`;
+      return `<img src="${t.img}" alt="" width="646" height="900">
+        <span class="aw__plate aw__plate--award" lang="en" style="${pos(t.award)}">${plateText(a)}</span>
+        <span class="aw__plate aw__plate--season" style="${pos(t.season)}">${esc(a.season)}</span>
+        <span class="aw__shine" style="--mask:url('${t.img}')"></span>`;
+    };
+
+    const q = (sel) => awardsEl.querySelector(sel) || document.querySelector(sel);
+    const list = document.querySelector(".aw__thumbs");
+    const pad = (n) => String(n).padStart(2, "0");
+    let ai = 0, abusy = false;
+
+    document.querySelector(".aw-stat-total").textContent = awards.length;
+    document.querySelector(".aw-stat-seasons").textContent = new Set(awards.map((a) => a.season)).size;
+    q(".aw__total").textContent = pad(awards.length);
+
+    list.style.setProperty("--n", awards.length);
+    list.innerHTML = awards.map((a, i) => `
+      <button class="thumb" role="listitem" data-i="${i}">
+        <img src="${TROPHY[a.program].img}" alt="" loading="lazy">
+        <span><small>${a.team} · ${a.season.replace(/20(\d\d) – 20(\d\d)/, "$1–$2")}</small><span lang="en">${esc(a.name)}</span></span>
+      </button>`).join("");
+
+    const paintAward = () => {
+      const a = awards[ai];
+      q(".aw__idx").textContent = pad(ai + 1);
+      const season = q(".aw__season");
+      season.textContent = `${a.season} · ${a.game}`;
+      season.lang = "en";
+      q(".aw__name").textContent = a.name;
+      q(".aw__event").textContent = a.event;
+      q(".aw__chips").innerHTML =
+        `<span class="chip chip--team">${a.team}</span><span class="chip">${a.program}</span>` +
+        (a.qual ? `<span class="chip">${a.qual}</span>` : "");
+      q(".aw__bgtext").textContent = a.program.replace("VEX ", "");
+      const tr = q(".aw__trophy");
+      tr.innerHTML = trophyHTML(a);
+      tr.setAttribute("aria-label", `${a.name} kupası, ${a.season}`);
+      list.querySelectorAll(".thumb").forEach((t, k) => {
+        t.classList.toggle("is-active", k === ai);
+        t.setAttribute("aria-current", k === ai ? "true" : "false");
+      });
+    };
+    const goAward = (next) => {
+      next = (next + awards.length) % awards.length;
+      if (abusy || next === ai) return;
+      abusy = true;
+      awardsEl.classList.add("is-switching");
+      setTimeout(() => {
+        ai = next;
+        paintAward();
+        requestAnimationFrame(() => {
+          awardsEl.classList.remove("is-switching");
+          setTimeout(() => (abusy = false), 450);
+        });
+      }, reduce ? 0 : 360);
+    };
+
+    q(".aw__prev").addEventListener("click", () => goAward(ai - 1));
+    q(".aw__next").addEventListener("click", () => goAward(ai + 1));
+    list.querySelectorAll(".thumb").forEach((t) => t.addEventListener("click", () => goAward(+t.dataset.i)));
+
+    let awVisible = false;
+    new IntersectionObserver(([e]) => (awVisible = e.isIntersecting), { threshold: 0.4 }).observe(awardsEl);
+    document.addEventListener("keydown", (e) => {
+      if (!awVisible || body.classList.contains("menu-open") || !document.querySelector(".lightbox").hidden) return;
+      if (e.key === "ArrowRight") goAward(ai + 1);
+      if (e.key === "ArrowLeft") goAward(ai - 1);
+    });
+    let ax = null;
+    const stageA = q(".aw__stage");
+    stageA.addEventListener("touchstart", (e) => (ax = e.touches[0].clientX), { passive: true });
+    stageA.addEventListener("touchend", (e) => {
+      if (ax === null) return;
+      const dx = e.changedTouches[0].clientX - ax;
+      if (Math.abs(dx) > 50) dx < 0 ? goAward(ai + 1) : goAward(ai - 1);
+      ax = null;
+    });
+
+    paintAward();
+  }
 
   /* ---------- Gallery (auto-rotating) ---------- */
   const gal = document.querySelector(".gal");
