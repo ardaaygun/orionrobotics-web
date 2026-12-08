@@ -514,6 +514,92 @@
     show(0);
   }
 
+  /* ---------- Contact form ----------
+     Paste the Formspree form address here once the account is set up,
+     e.g. "https://formspree.io/f/abcdwxyz". While it is empty, the form
+     opens the visitor's mail app with the message filled in instead. */
+  const FORM_ENDPOINT = "https://formspree.io/f/mbgylevk";
+  const TEAM_EMAIL = "orionrobotics@vizyonkoleji.k12.tr";
+
+  const form = document.querySelector(".cform__form");
+  if (form) {
+    const status = form.querySelector(".cform__status");
+    const submit = form.querySelector(".cform__submit");
+    const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    const rules = {
+      name: (v) => (v.trim().length < 3 ? "Adınızı ve soyadınızı yazın." : ""),
+      email: (v) => (!v.trim() ? "E-posta adresinizi yazın." : !emailOk(v.trim()) ? "Geçerli bir e-posta adresi yazın." : ""),
+      konu: (v) => (!v ? "Bir konu seçin." : ""),
+      message: (v) => (v.trim().length < 10 ? "Mesajınız en az 10 karakter olsun." : ""),
+    };
+    const setErr = (el, msg) => {
+      const field = el.closest(".field");
+      field.classList.toggle("is-invalid", !!msg);
+      field.querySelector(".field__err").textContent = msg;
+      el.setAttribute("aria-invalid", msg ? "true" : "false");
+    };
+    const check = (el) => {
+      if (el.name === "kvkk") {
+        const msg = el.checked ? "" : "Devam etmek için onay kutusunu işaretleyin.";
+        setErr(el, msg);
+        return !msg;
+      }
+      const rule = rules[el.name];
+      if (!rule) return true;
+      const msg = rule(el.value);
+      setErr(el, msg);
+      return !msg;
+    };
+    const fields = [...form.querySelectorAll("input[name]:not(.hp), select, textarea")];
+    fields.forEach((el) => {
+      el.addEventListener("input", () => { if (el.closest(".field").classList.contains("is-invalid")) check(el); });
+      el.addEventListener("change", () => { if (el.closest(".field").classList.contains("is-invalid")) check(el); });
+    });
+    const setStatus = (msg, kind = "") => {
+      status.textContent = msg;
+      status.className = `cform__status${kind ? " is-" + kind : ""}`;
+    };
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setStatus("");
+      const results = fields.map(check);
+      if (results.includes(false)) {
+        fields[results.indexOf(false)].focus();
+        setStatus("Lütfen işaretli alanları kontrol edin.", "err");
+        return;
+      }
+      const data = new FormData(form);
+      // bots fill the hidden field; quietly pretend it worked
+      if (data.get("_gotcha")) { form.reset(); setStatus("Mesajınız bize ulaştı. Teşekkürler!", "ok"); return; }
+      const name = data.get("name").trim();
+      const subject = `[orionrobotics.net] ${data.get("konu")} — ${name}`;
+
+      if (!FORM_ENDPOINT) {
+        const body = `Ad Soyad: ${name}\nE-posta: ${data.get("email").trim()}\nKonu: ${data.get("konu")}\n\n${data.get("message").trim()}`;
+        window.location.href = `mailto:${TEAM_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        setStatus("E-posta uygulamanız mesaj hazır şekilde açıldı. Göndermek için oradan gönderin.", "ok");
+        return;
+      }
+
+      data.append("_subject", subject);
+      data.delete("_gotcha");
+      submit.disabled = true;
+      submit.textContent = "Gönderiliyor…";
+      try {
+        const res = await fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        setStatus("Mesajınız bize ulaştı. En kısa sürede dönüş yapacağız.", "ok");
+      } catch {
+        setStatus(`Mesaj gönderilemedi. Tekrar deneyin ya da ${TEAM_EMAIL} adresine yazın.`, "err");
+      } finally {
+        submit.disabled = false;
+        submit.textContent = "Gönder";
+      }
+    });
+  }
+
   /* ---------- Footer year ---------- */
   document.querySelector(".year").textContent = new Date().getFullYear();
 })();

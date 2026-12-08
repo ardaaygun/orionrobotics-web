@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=40">
+  <link rel="stylesheet" href="style.css?v=41">
 </head>
 <body class="is-loading">
 
@@ -291,6 +291,55 @@
           </a>
         </div>
 
+        <!-- Contact form: posts to Formspree once FORM_ENDPOINT is set in script.js; until then it opens the visitor's mail app -->
+        <div class="cform reveal" id="mesaj">
+          <div class="cform__intro">
+            <small class="eyebrow">Mesaj gönderin</small>
+            <strong>Bize yazın.</strong>
+            <p class="muted">Sponsorluk, takıma katılım, basın ya da aklınıza gelen her şey için yazın. En kısa sürede dönüş yaparız.</p>
+          </div>
+          <form class="cform__form" novalidate>
+            <div class="field">
+              <label for="cf-name">Ad Soyad</label>
+              <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Adınız ve soyadınız" required>
+              <p class="field__err"></p>
+            </div>
+            <div class="field">
+              <label for="cf-email">E-posta</label>
+              <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="ornek@mail.com" required>
+              <p class="field__err"></p>
+            </div>
+            <div class="field field--wide">
+              <label for="cf-topic">Konu</label>
+              <select id="cf-topic" name="konu" required>
+                <option value="">Konu seçin</option>
+                <option>Sponsorluk</option>
+                <option>Takıma katılım</option>
+                <option>Basın / Medya</option>
+                <option>Diğer</option>
+              </select>
+              <p class="field__err"></p>
+            </div>
+            <div class="field field--wide">
+              <label for="cf-msg">Mesaj</label>
+              <textarea id="cf-msg" name="message" rows="5" maxlength="3000" placeholder="Mesajınızı buraya yazın" required></textarea>
+              <p class="field__err"></p>
+            </div>
+            <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="field field--wide">
+              <label class="consent">
+                <input type="checkbox" name="kvkk" value="Onaylandı" required>
+                <span>Ad, e-posta ve mesaj bilgilerimin yalnızca bu mesaja yanıt verilmesi amacıyla işlenmesini kabul ediyorum. Bilgileriniz üçüncü kişilerle paylaşılmaz.</span>
+              </label>
+              <p class="field__err"></p>
+            </div>
+            <div class="cform__actions field--wide">
+              <button type="submit" class="btn btn--primary cform__submit">Gönder</button>
+              <p class="cform__status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+
         <div class="location reveal">
           <div class="location__text">
             <small class="eyebrow">Lokasyon</small>
@@ -344,6 +393,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=23" defer></script>
+  <script src="script.js?v=26" defer></script>
 </body>
 </html>
