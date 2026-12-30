@@ -169,7 +169,7 @@
   const show = document.querySelector(".show");
   const $ = (s) => show.querySelector(s);
   const thumbs = document.querySelector(".thumbs");
-  const tabs = document.querySelectorAll(".tab");
+  const tabs = document.querySelectorAll(".lineup .tab");
   let series = "vex";
   let index = 0;
   let busy = false;
@@ -381,6 +381,86 @@
     });
 
     paintAward();
+  }
+
+  /* ---------- V5 team statistics ----------
+     Snapshot of robotstatistics.com (team page → "Scouting Stats").
+     To refresh: update the numbers and STATS_DATE. w/l/t include elimination
+     matches; the per-tournament records are qualification matches only. */
+  const STATS_DATE = "31 Aralık 2026";
+  const STATS = {
+    "22532V": {
+      w: 15, l: 4, t: 0, sizzle: 78.9, opr: 102.6, dpr: -46.5, ccwm: 149.1,
+      ts: 22.8, tsRank: 539, tsOf: 4872,
+      skills: 98, driver: 98, auto: 0, skillsRank: 644, skillsOf: 3307,
+      events: [
+        { name: "Ankara Turnuvası (METU / ODTÜ)", rank: 1, rec: "7-0-0", award: "Tournament Champions" },
+        { name: "Sezon Açılış Turnuvası (İstinye Üniversitesi)", rank: 13, rec: "4-3-0", award: "Innovate Award" },
+      ],
+    },
+    "22532N": {
+      w: 9, l: 7, t: 0, sizzle: 2.2, opr: 43.0, dpr: 68.4, ccwm: -25.5,
+      ts: 13.5, tsRank: 2047, tsOf: 4872,
+      skills: 136, driver: 78, auto: 58, skillsRank: 296, skillsOf: 3307,
+      events: [
+        { name: "Ankara Turnuvası (METU / ODTÜ)", rank: 14, rec: "4-3-0" },
+        { name: "Sezon Açılış Turnuvası (İstinye Üniversitesi)", rank: 16, rec: "4-3-0" },
+      ],
+    },
+  };
+  const stEl = document.querySelector(".st");
+  if (stEl) {
+    const dec = (n) => n.toLocaleString("tr-TR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).replace("-", "−");
+    const int = (n) => n.toLocaleString("tr-TR");
+    const tile = (label, value, note, lang = "en") =>
+      `<div class="st__tile"><dt lang="${lang}">${label}</dt><dd><strong>${value}</strong><span>${note}</span></dd></div>`;
+    const paintStats = (team) => {
+      const d = STATS[team];
+      const games = d.w + d.l + d.t;
+      const pct = Math.round((d.w / games) * 100);
+      const C = 2 * Math.PI * 88;
+      stEl.innerHTML = `
+        <div class="st__win">
+          <div class="st__ring">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <circle cx="100" cy="100" r="88" class="st__track"/>
+              <circle cx="100" cy="100" r="88" class="st__arc" transform="rotate(-90 100 100)" stroke-dasharray="${(C * pct) / 100} ${C}" style="--len:${(C * pct) / 100}"/>
+            </svg>
+            <p><strong>%${pct}</strong><span>Galibiyet oranı</span></p>
+          </div>
+          <ul class="st__rec">
+            <li><strong>${d.w}</strong>Galibiyet</li>
+            <li><strong>${d.l}</strong>Mağlubiyet</li>
+            <li><strong>${d.t}</strong>Beraberlik</li>
+          </ul>
+        </div>
+        <dl class="st__tiles">
+          ${tile("Sizzle", dec(d.sizzle), "Genel güç puanı")}
+          ${tile("OPR", dec(d.opr), "Hücum gücü: maç başına tahmini sayı katkısı")}
+          ${tile("DPR", dec(d.dpr), "Savunma: rakibe verilen sayı, düşük olması iyi")}
+          ${tile("CCWM", dec(d.ccwm), "Galibiyet farkına katkı (OPR − DPR)")}
+          ${tile("TrueSkill", dec(d.ts), `Lise takımları arasında <span class="nb">#${int(d.tsRank)} / ${int(d.tsOf)}</span>`)}
+          ${tile("Robot Skills", int(d.skills), `Sürücü ${d.driver} · Otonom ${d.auto}<br>Dünya sırası <span class="nb">#${int(d.skillsRank)} / ${int(d.skillsOf)}</span>`)}
+        </dl>
+        <table class="st__events">
+          <caption>Turnuvalar</caption>
+          <thead><tr><th scope="col">Turnuva</th><th scope="col">Sıralama</th><th scope="col">Sıralama maçları (G-M-B)</th></tr></thead>
+          <tbody>${d.events.map((e) => `
+            <tr><th scope="row">${e.name}${e.award ? `<span class="chip chip--team" lang="en">${e.award}</span>` : ""}</th>
+            <td data-l="Sıralama">#${e.rank}</td><td data-l="Sıralama maçları">${e.rec}</td></tr>`).join("")}
+          </tbody>
+        </table>`;
+      stEl.setAttribute("aria-labelledby", `st-tab-${team}`);
+      document.querySelector(".st__link").href = `https://robotstatistics.com/teams/${team}`;
+      document.querySelectorAll(".st-tab").forEach((b) => {
+        const on = b.dataset.team === team;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-selected", String(on));
+      });
+    };
+    document.querySelector(".st__date").textContent = STATS_DATE;
+    document.querySelectorAll(".st-tab").forEach((b) => b.addEventListener("click", () => paintStats(b.dataset.team)));
+    paintStats("22532V");
   }
 
   /* ---------- Gallery (auto-rotating) ---------- */

@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=43">
+  <link rel="stylesheet" href="style.css?v=47">
 </head>
 <body class="is-loading">
 
@@ -50,8 +50,9 @@
       <li><a href="#takimlar"><em>03</em>Takımlarımız</a></li>
       <li><a href="#koleksiyon"><em>04</em>Robotlarımız</a></li>
       <li><a href="#oduller"><em>05</em>Ödüllerimiz</a></li>
-      <li><a href="#galeri"><em>06</em>Galeri</a></li>
-      <li><a href="#iletisim"><em>07</em>İletişim</a></li>
+      <li><a href="#istatistik"><em>06</em>İstatistikler</a></li>
+      <li><a href="#galeri"><em>07</em>Galeri</a></li>
+      <li><a href="#iletisim"><em>08</em>İletişim</a></li>
     </ul>
     <div class="menu__foot">
       <a href="https://www.instagram.com/orionrobotics/" target="_blank" rel="noopener">Instagram</a>
@@ -243,11 +244,30 @@
       </div>
     </section>
 
+    <!-- ============ STATS (V5 teams; numbers live in script.js → STATS) ============ -->
+    <section class="stats5 section" id="istatistik">
+      <div class="container">
+        <div class="stats5__top">
+          <div class="reveal">
+            <p class="eyebrow">05 — İstatistikler</p>
+            <h2 class="h2">Rakamlarla <span class="accent" lang="en">Orion.</span></h2>
+            <p class="muted">VEX V5 takımlarımız, <span lang="en">Override</span> sezonu (2026 – 2027).</p>
+          </div>
+          <div class="tabs reveal" role="tablist" aria-label="V5 takımı">
+            <button role="tab" class="tab st-tab is-active" id="st-tab-22532V" data-team="22532V" aria-selected="true" aria-controls="st-panel">22532V</button>
+            <button role="tab" class="tab st-tab" id="st-tab-22532N" data-team="22532N" aria-selected="false" aria-controls="st-panel">22532N</button>
+          </div>
+        </div>
+        <div class="st" id="st-panel" role="tabpanel" aria-labelledby="st-tab-22532V"></div>
+        <p class="st__source muted">Kaynak: <a class="st__link" href="https://robotstatistics.com/teams/22532V" target="_blank" rel="noopener" lang="en">Robot Statistics</a> · <span class="st__date"></span> itibarıyla.</p>
+      </div>
+    </section>
+
     <!-- ============ GALLERY ============ -->
     <section class="gallery section" id="galeri">
       <div class="container">
         <div class="gallery__head reveal">
-          <p class="eyebrow">05 — Galeri</p>
+          <p class="eyebrow">06 — Galeri</p>
           <h2 class="h2">Sahadan <span class="accent">kareler.</span></h2>
           <p class="muted"><span lang="en">Override</span> sezonundan anlar.</p>
         </div>
@@ -272,7 +292,7 @@
     <section class="contact section" id="iletisim">
       <div class="container">
         <div class="contact__head reveal">
-          <p class="eyebrow">06 — İletişim</p>
+          <p class="eyebrow">07 — İletişim</p>
           <h2 class="h2">Bize <span class="accent">ulaşın.</span></h2>
           <p class="muted">Takımımızı daha yakından tanımak için sosyal medyadan takip etmeyi unutmayın.</p>
         </div>
@@ -378,6 +398,7 @@
         <li><a href="#takimlar">Takımlarımız</a></li>
         <li><a href="#koleksiyon">Robotlarımız</a></li>
         <li><a href="#oduller">Ödüllerimiz</a></li>
+        <li><a href="#istatistik">İstatistikler</a></li>
         <li><a href="#galeri">Galeri</a></li>
         <li><a href="#iletisim">İletişim</a></li>
       </ul>
@@ -394,6 +415,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=28" defer></script>
+  <script src="script.js?v=31" defer></script>
 </body>
 </html>
