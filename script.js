@@ -280,13 +280,13 @@
       { name: "Design Award", team: "22533V", program: "VEX IQ", game: "Level Up", season: "2026 – 2027",
         event: "VEX IQ Robotics Türkiye × Özel Sezin Okulu: Sezon Açılış Turnuvası" },
       { name: "Excellence Award", team: "22532V", program: "VEX V5", game: "Push Back", season: "2025 – 2026",
-        event: "Istanbul VEX V5 European Open Event", qual: "Bölge Şampiyonası vizesi" },
+        event: "Istanbul VEX V5 European Open Event" },
       { name: "Design Award", team: "22532V", program: "VEX V5", game: "Push Back", season: "2025 – 2026",
         event: "VEX V5 Robotics Competition Türkiye Championship", worlds: true },
       { name: "Tournament Champions", team: "22532V", program: "VEX V5", game: "Push Back", season: "2025 – 2026",
         event: "2026 VEX V5RC Baykar Fen Lisesi Scrimmage" },
       { name: "Tournament Finalists", team: "22532V", program: "VEX V5", game: "Push Back", season: "2025 – 2026",
-        event: "Istanbul VEX V5 European Open Event", qual: "Bölge Şampiyonası vizesi" },
+        event: "Istanbul VEX V5 European Open Event" },
       { name: "Tournament Finalists", team: "63800A", program: "VEX V5", game: "Turning Point", season: "2018 – 2019",
         event: "VRC Turning Point Turkey Final" },
       { name: "Tournament Champions", team: "63800A", program: "VEX V5", game: "In The Zone", season: "2017 – 2018",
@@ -341,8 +341,7 @@
       q(".aw__name").textContent = a.name;
       q(".aw__event").textContent = a.event;
       q(".aw__chips").innerHTML =
-        `<span class="chip chip--team">${a.team}</span><span class="chip">${a.program}</span>` +
-        (a.qual ? `<span class="chip">${a.qual}</span>` : "");
+        `<span class="chip chip--team">${a.team}</span><span class="chip">${a.program}</span>`;
       q(".aw__bgtext").textContent = a.program.replace("VEX ", "");
       const tr = q(".aw__trophy");
       tr.innerHTML = trophyHTML(a);
