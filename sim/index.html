@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orion Sim — Takım girişi | Orion Robotics</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#05070f">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style id="girisStil">
+    :root { --bg:#05070f; --line-2:rgba(255,255,255,.18); --text:#f3f3f1; --muted:#9b9ba4; --navy:#132a6e; --navy-light:#6d8cf0; --cut:14px; --ease:cubic-bezier(.22,1,.36,1); color-scheme:dark;
+      --hex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 32L0 82V66l28 16 28-16v16L28 98z' fill='none' stroke='%23ffffff' stroke-opacity='0.06'/%3E%3C/svg%3E"); }
+    * { box-sizing:border-box; }
+    [hidden] { display:none !important; }
+    body { margin:0; min-height:100vh; min-height:100svh; background:var(--bg); color:var(--text); font:17px/1.65 "Barlow",system-ui,sans-serif; -webkit-font-smoothing:antialiased; display:flex; flex-direction:column; isolation:isolate; position:relative; overflow-x:hidden; }
+    .arka { position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,rgba(7,7,10,.65),rgba(7,7,10,.35) 35%,rgba(7,7,10,.82) 75%,var(--bg)),linear-gradient(90deg,rgba(7,7,10,.9),rgba(7,7,10,.45)),url("/assets/bg.webp") center 30%/cover; }
+    .arka::after { content:""; position:absolute; inset:0; background:var(--hex); -webkit-mask-image:linear-gradient(270deg,#000,transparent 60%); mask-image:linear-gradient(270deg,#000,transparent 60%); }
+    header { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:22px clamp(20px,5vw,72px); }
+    header a { color:inherit; text-decoration:none; font:500 13px "Chakra Petch",sans-serif; letter-spacing:.2em; text-transform:uppercase; }
+    header a:hover { color:var(--navy-light); }
+    header img { height:58px; width:auto; display:block; }
+    main { flex:1; display:flex; flex-direction:column; justify-content:center; padding:24px clamp(20px,5vw,72px) 72px; }
+    .eyebrow { display:flex; align-items:center; gap:14px; margin:0 0 18px; color:var(--navy-light); font:500 13px "Chakra Petch",sans-serif; letter-spacing:.28em; text-transform:uppercase; }
+    .eyebrow::before { content:""; width:28px; height:1px; background:currentColor; }
+    h1 { font:700 clamp(52px,min(12vw,15vh),140px)/.9 "Chakra Petch",sans-serif; text-transform:uppercase; letter-spacing:-.02em; margin:0 0 22px; }
+    .lead { max-width:500px; margin:0 0 30px; color:#cfcfd4; font-weight:300; }
+    form { max-width:520px; }
+    label.ad { display:block; margin:0 0 8px; font-weight:500; }
+    .sira { display:flex; gap:12px; }
+    input[type=password], input[type=text] { flex:1; min-width:0; height:58px; padding:0 18px; color:var(--text); background:rgba(5,7,15,.72); border:1px solid var(--line-2); border-radius:0; font:500 18px "Chakra Petch",monospace; letter-spacing:.06em; }
+    button.gir { height:58px; padding:0 32px; border:0; cursor:pointer; color:#fff; background:var(--navy); font:600 14px "Chakra Petch",sans-serif; letter-spacing:.2em; text-transform:uppercase; clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut)); transition:background .35s var(--ease),color .35s var(--ease); }
+    button.gir:hover:not(:disabled) { background:#fff; color:var(--navy); }
+    button.gir:focus-visible { outline:0; background:#fff; color:var(--navy); }
+    button:disabled { opacity:.6; cursor:wait; }
+    :focus-visible { outline:2px solid var(--navy-light); outline-offset:3px; }
+    .alt { display:flex; flex-wrap:wrap; gap:8px 26px; margin-top:14px; color:#cfcfd4; font-size:15px; }
+    .alt label { display:flex; gap:9px; align-items:center; cursor:pointer; min-height:32px; }
+    .alt input { accent-color:var(--navy-light); width:17px; height:17px; margin:0; }
+    #durum { min-height:28px; margin:10px 0 0; font-size:15px; color:#cfcfd4; }
+    #durum.hata { color:#ff8f86; }
+    @media (max-width:520px) { .sira { flex-direction:column; } input[type=password], input[type=text] { flex:none; width:100%; } header img { height:46px; } }
+    @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+  </style>
+</head>
+<body>
+  <div class="arka" aria-hidden="true"></div>
+  <header>
+    <a href="/">Ana sayfa</a>
+    <a href="/" aria-label="Orion Robotics ana sayfa"><img src="/assets/orion-logo-white.webp" alt="Orion Robotics" width="864" height="376"></a>
+  </header>
+  <main>
+    <p class="eyebrow">Takım girişi</p>
+    <h1 lang="en">Orion Sim</h1>
+    <p class="lead">Otonom rotamızı sahada izle, değiştir ya da sıfırdan kendi rotanı yaz. Yalnızca takım üyelerine açık.</p>
+    <form id="form" hidden>
+      <label class="ad" for="anahtar">Takım anahtarı</label>
+      <div class="sira">
+        <input id="anahtar" type="password" autocomplete="current-password" autocapitalize="characters" spellcheck="false" aria-describedby="durum" required>
+        <button class="gir" id="gir">Giriş yap</button>
+      </div>
+      <div class="alt">
+        <label><input type="checkbox" id="goster">Anahtarı göster</label>
+        <label><input type="checkbox" id="hatirla">Bu cihazda açık kal</label>
+      </div>
+    </form>
+    <p id="durum" role="status">Yükleniyor…</p>
+    <noscript>Orion Sim için tarayıcıda JavaScript açık olmalı.</noscript>
+  </main>
+  <script>
+  (() => {
+    'use strict';
+    // Simulator bu sayfada YOK. /sim/veri.json icinde AES-256-GCM ile sifreli durur, takim anahtariyla tarayicida acilir.
+    const $ = (id) => document.getElementById(id), DEPO = 'orionsim.giris';
+    const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0)), yaz = (u) => btoa(String.fromCharCode(...u));
+    const durum = (m, hata) => { $('durum').textContent = m; $('durum').classList.toggle('hata', !!hata); };
+    const oku = () => { try { return sessionStorage.getItem(DEPO) || localStorage.getItem(DEPO); } catch (_) { return null; } };
+    const sil = () => { try { sessionStorage.removeItem(DEPO); localStorage.removeItem(DEPO); } catch (_) { /* depolama kapali */ } };
+    const duzelt = (k) => k.toUpperCase().replace(/O/g, '0').replace(/[IL]/g, '1').replace(/[^0-9A-Z]/g, '');
+    let veri = null;
+
+    const aes = (ham, iv, d) => crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']).then((k) => crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(iv) }, k, b64(d)));
+    async function turet(k) {
+      const p = await crypto.subtle.importKey('raw', new TextEncoder().encode(duzelt(k)), 'PBKDF2', false, ['deriveBits']);
+      return new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: b64(veri.tuz), iterations: veri.tur }, p, 256));
+    }
+    // anahtar gecersizse null doner
+    async function coz(kek) {
+      for (const a of veri.anahtarlar) {
+        let ham; try { ham = await aes(kek, a.iv, a.d); } catch (_) { continue; }
+        const acik = await aes(ham, veri.iv, veri.d);
+        return JSON.parse(await new Response(new Blob([acik]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+      }
+      return null;
+    }
+    function ac(u) {
+      window.OrionCikis = () => { sil(); location.reload(); };
+      document.title = 'Orion Sim | Orion Robotics'; $('girisStil').remove();
+      const st = document.createElement('style'); st.textContent = u.css; document.head.append(st);
+      document.body.innerHTML = u.html;
+      for (const j of u.js) { const s = document.createElement('script'); s.textContent = j; document.body.append(s); }
+    }
+    function formuAc(m, hata) { $('form').hidden = false; durum(m || '', hata); $('anahtar').focus(); }
+
+    $('goster').onchange = (e) => { $('anahtar').type = e.target.checked ? 'text' : 'password'; };
+    $('form').onsubmit = async (e) => {
+      e.preventDefault(); $('gir').disabled = true; durum('Anahtar kontrol ediliyor…');
+      try {
+        const kek = await turet($('anahtar').value), u = await coz(kek);
+        if (!u) { durum('Anahtar yanlış. Harfleri kontrol edip yeniden dene.', true); $('anahtar').select(); return; }
+        try { ($('hatirla').checked ? localStorage : sessionStorage).setItem(DEPO, yaz(kek)); } catch (_) { /* depolama kapali */ }
+        ac(u);
+      } catch (h) { console.error(h); durum('Simülatör açılamadı. Tarayıcını güncelleyip yeniden dene.', true); }
+      finally { if ($('gir')) $('gir').disabled = false; }
+    };
+    (async () => {
+      if (!window.crypto || !crypto.subtle || !window.DecompressionStream) return durum('Bu tarayıcı desteklenmiyor. Güncel Chrome, Edge, Safari ya da Firefox kullan.', true);
+      try { const r = await fetch('/sim/veri.json'); if (!r.ok) throw new Error(r.status); veri = await r.json(); }
+      catch (h) { console.error(h); return durum('Simülatör indirilemedi. İnternetini kontrol edip sayfayı yenile.', true); }
+      const kayit = oku(); if (!kayit) return formuAc();
+      let u = null; try { u = await coz(b64(kayit)); } catch (h) { console.error(h); }
+      if (u) return ac(u);
+      sil(); formuAc('Takım anahtarı değişmiş. Yeni anahtarla giriş yap.', true);
+    })();
+  })();
+  </script>
+</body>
+</html>
