@@ -287,6 +287,13 @@
         event: "2026 VEX V5RC Baykar Fen Lisesi Scrimmage" },
       { name: "Tournament Finalists", team: "22532V", program: "VEX V5", game: "Push Back", season: "2025 – 2026",
         event: "Istanbul VEX V5 European Open Event", qual: "Bölge Şampiyonası vizesi" },
+      { name: "Tournament Finalists", team: "63800A", program: "VEX V5", game: "Turning Point", season: "2018 – 2019",
+        event: "VRC Turning Point Turkey Final" },
+      { name: "Tournament Champions", team: "63800A", program: "VEX V5", game: "In The Zone", season: "2017 – 2018",
+        event: "German Masters" },
+      // 1st in the event's Robot Skills standings (40 driver + 20 programming); not in its awards list
+      { name: "Robot Skills Champion", team: "63800A", program: "VEX V5", game: "In The Zone", season: "2017 – 2018",
+        event: "German Masters, 60 puanla birinci" },
     ];
 
     const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -317,7 +324,8 @@
     document.querySelector(".aw-stat-seasons").textContent = new Set(awards.map((a) => a.season)).size;
     q(".aw__total").textContent = pad(awards.length);
 
-    list.style.setProperty("--n", awards.length);
+    // more than 7 trophies: split the strip into two rows
+    list.style.setProperty("--n", awards.length > 7 ? Math.ceil(awards.length / 2) : awards.length);
     list.innerHTML = awards.map((a, i) => `
       <button class="thumb" role="listitem" data-i="${i}">
         <img src="${TROPHY[a.program].img}" alt="" loading="lazy">
