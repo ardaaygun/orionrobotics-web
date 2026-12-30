@@ -570,6 +570,9 @@ body:not(.is-loading) .hero__meta { opacity: 1; transform: none; transition-dela
 
 .aw__thumbs { position: relative; display: grid; grid-template-columns: repeat(var(--n, 6), 1fr); gap: 2px; margin-top: 40px; border-top: 1px solid var(--line); }
 .aw__thumbs .thumb img { width: 32px; height: 44px; object-fit: contain; }
+.aw__thumbs .thumb { gap: 12px; padding-right: 8px; }
+.aw__thumbs .thumb small { white-space: nowrap; font-size: 10.5px; letter-spacing: 0.08em; }
+.aw__thumbs .thumb span { letter-spacing: 0.08em; }
 .aw__source { position: relative; margin: 18px 0 0; font-size: 13px; }
 .aw__source a { color: var(--navy-light); }
 

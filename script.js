@@ -273,6 +273,8 @@
   const awardsEl = document.querySelector(".aw");
   if (awardsEl) {
     const awards = [
+      { name: "Tournament Champions", team: "22532V", program: "VEX V5", game: "Override", season: "2026 – 2027",
+        event: "VEX V5RC Ankara Tournament (METU / ODTÜ)" },
       { name: "Innovate Award", team: "22532V", program: "VEX V5", game: "Override", season: "2026 – 2027",
         event: "VEX V5 Robotics Türkiye × İstinye Üniversitesi: Sezon Açılış Turnuvası" },
       { name: "Design Award", team: "22533V", program: "VEX IQ", game: "Level Up", season: "2026 – 2027",
@@ -384,11 +386,13 @@
   /* ---------- Gallery (auto-rotating) ---------- */
   const gal = document.querySelector(".gal");
   if (gal) {
-    const N = 13;
     const pad2 = (n) => String(n).padStart(2, "0");
-    const photos = Array.from({ length: N }, (_, i) => ({
-      src: `assets/gallery/${pad2(i + 1)}.webp`,
-      thumb: `assets/gallery/t${pad2(i + 1)}.webp`,
+    // Display order (file numbers in assets/gallery); similar stage shots are kept apart
+    const ORDER = [30, 16, 31, 15, 17, 13, 34, 2, 28, 20, 3, 36, 9, 27, 19, 18, 6, 24, 5, 32, 22, 11, 14, 26, 25, 8, 23, 29, 37, 1, 21, 33, 12, 35, 4, 10, 38, 7];
+    const N = ORDER.length;
+    const photos = ORDER.map((n) => ({
+      src: `assets/gallery/${pad2(n)}.webp`,
+      thumb: `assets/gallery/t${pad2(n)}.webp`,
     }));
     const DURATION = 4500;
     const stage = gal.querySelector(".gal__stage");
