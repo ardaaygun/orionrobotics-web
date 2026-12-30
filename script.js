@@ -282,7 +282,7 @@
       { name: "Excellence Award", team: "22532V", program: "VEX V5", game: "Push Back", season: "2025 – 2026",
         event: "Istanbul VEX V5 European Open Event" },
       { name: "Design Award", team: "22532V", program: "VEX V5", game: "Push Back", season: "2025 – 2026",
-        event: "VEX V5 Robotics Competition Türkiye Championship", worlds: true },
+        event: "VEX V5 Robotics Competition Türkiye Championship" },
       { name: "Tournament Champions", team: "22532V", program: "VEX V5", game: "Push Back", season: "2025 – 2026",
         event: "2026 VEX V5RC Baykar Fen Lisesi Scrimmage" },
       { name: "Tournament Finalists", team: "22532V", program: "VEX V5", game: "Push Back", season: "2025 – 2026",
@@ -294,6 +294,9 @@
       // 1st in the event's Robot Skills standings (40 driver + 20 programming); not in its awards list
       { name: "Robot Skills Champion", team: "63800A", program: "VEX V5", game: "In The Zone", season: "2017 – 2018",
         event: "German Masters, Berlin, Germany" },
+      // off-season event, not on VEX Events; confirmed by the team
+      { name: "Tournament Champions", team: "63800A", program: "VEX V5", game: "In The Zone", season: "2017 – 2018",
+        event: "Ankara Off Season" },
     ];
 
     const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -315,79 +318,91 @@
         <span class="aw__shine" style="--mask:url('${t.img}')"></span>`;
     };
 
-    const q = (sel) => awardsEl.querySelector(sel) || document.querySelector(sel);
-    const list = document.querySelector(".aw__thumbs");
-    const pad = (n) => String(n).padStart(2, "0");
-    let ai = 0, abusy = false;
-
+    const shelf = awardsEl.querySelector(".aw__shelf");
+    const cap = document.querySelector(".aw__caption");
     document.querySelector(".aw-stat-total").textContent = awards.length;
     document.querySelector(".aw-stat-seasons").textContent = new Set(awards.map((a) => a.season)).size;
-    q(".aw__total").textContent = pad(awards.length);
 
-    // more than 7 trophies: split the strip into two rows
-    list.style.setProperty("--n", awards.length > 7 ? Math.ceil(awards.length / 2) : awards.length);
-    list.innerHTML = awards.map((a, i) => `
-      <button class="thumb" role="listitem" data-i="${i}">
-        <img src="${TROPHY[a.program].img}" alt="" loading="lazy">
-        <span><small>${a.team} · ${a.season.replace(/20(\d\d) – 20(\d\d)/, "$1–$2")}</small><span lang="en">${esc(a.name)}</span></span>
+    shelf.style.setProperty("--n", awards.length);
+    shelf.innerHTML = awards.map((a) => `
+      <button class="aw__cup" aria-label="${esc(`${a.name}, ${a.team}, ${a.event}, ${a.season}`)}">
+        <span class="aw__trophy" aria-hidden="true">${trophyHTML(a)}</span>
       </button>`).join("");
+    const cups = [...shelf.children];
+    const scrolls = () => shelf.scrollWidth > shelf.clientWidth + 1; // phone/tablet layout
 
-    const paintAward = () => {
-      const a = awards[ai];
-      q(".aw__idx").textContent = pad(ai + 1);
-      const season = q(".aw__season");
-      season.textContent = `${a.season} · ${a.game}`;
-      season.lang = "en";
-      q(".aw__name").textContent = a.name;
-      q(".aw__event").textContent = a.event;
-      q(".aw__chips").innerHTML =
-        `<span class="chip chip--team">${a.team}</span><span class="chip">${a.program}</span>`;
-      q(".aw__bgtext").textContent = a.program.replace("VEX ", "");
-      const tr = q(".aw__trophy");
-      tr.innerHTML = trophyHTML(a);
-      tr.setAttribute("aria-label", `${a.name} kupası, ${a.season}`);
-      list.querySelectorAll(".thumb").forEach((t, k) => {
-        t.classList.toggle("is-active", k === ai);
-        t.setAttribute("aria-current", k === ai ? "true" : "false");
+    let ai = -1;
+    // i = -1 → nothing selected: all trophies equal, hint shown instead of details
+    const pickAward = (i) => {
+      if (i === ai) return;
+      ai = i;
+      const a = awards[i];
+      shelf.classList.toggle("has-active", !!a);
+      cap.classList.toggle("is-empty", !a);
+      cups.forEach((c, k) => {
+        c.classList.toggle("is-active", k === i);
+        c.classList.toggle("is-near", !!a && Math.abs(k - i) === 1);
+        c.setAttribute("aria-pressed", String(k === i));
       });
+      if (!a) return;
+      cap.querySelector(".aw__name").textContent = a.name;
+      cap.querySelector(".aw__event").textContent = a.event;
+      cap.querySelector(".aw__season").innerHTML = `${a.season} · <span lang="en">${esc(a.game)}</span>`;
+      cap.querySelector(".aw__chips").innerHTML =
+        `<span class="chip chip--team">${a.team}</span><span class="chip">${a.program}</span>`;
     };
-    const goAward = (next) => {
-      next = (next + awards.length) % awards.length;
-      if (abusy || next === ai) return;
-      abusy = true;
-      awardsEl.classList.add("is-switching");
-      setTimeout(() => {
-        ai = next;
-        paintAward();
-        requestAnimationFrame(() => {
-          awardsEl.classList.remove("is-switching");
-          setTimeout(() => (abusy = false), 450);
-        });
-      }, reduce ? 0 : 360);
+    // select a trophy and, in the swipe layout, bring it to the middle
+    const goAward = (i) => {
+      if (!scrolls()) return pickAward(i);
+      const c = cups[i];
+      const left = c.offsetLeft + c.offsetWidth / 2 - shelf.clientWidth / 2;
+      if (Math.abs(left - shelf.scrollLeft) < 4) return pickAward(i); // already in the middle
+      shelf.scrollTo({ left, behavior: reduce ? "auto" : "smooth" });
     };
-
-    q(".aw__prev").addEventListener("click", () => goAward(ai - 1));
-    q(".aw__next").addEventListener("click", () => goAward(ai + 1));
-    list.querySelectorAll(".thumb").forEach((t) => t.addEventListener("click", () => goAward(+t.dataset.i)));
-
-    let awVisible = false;
-    new IntersectionObserver(([e]) => (awVisible = e.isIntersecting), { threshold: 0.4 }).observe(awardsEl);
-    document.addEventListener("keydown", (e) => {
-      if (!awVisible || body.classList.contains("menu-open") || !document.querySelector(".lightbox").hidden) return;
-      if (e.key === "ArrowRight") goAward(ai + 1);
-      if (e.key === "ArrowLeft") goAward(ai - 1);
+    const canHover = window.matchMedia("(hover: hover)").matches;
+    cups.forEach((c, i) => {
+      if (canHover) c.addEventListener("mouseenter", () => { if (!scrolls()) pickAward(i); });
+      c.addEventListener("focus", () => { if (c.matches(":focus-visible")) goAward(i); });
+      c.addEventListener("click", () => goAward(i));
     });
-    let ax = null;
-    const stageA = q(".aw__stage");
-    stageA.addEventListener("touchstart", (e) => (ax = e.touches[0].clientX), { passive: true });
-    stageA.addEventListener("touchend", (e) => {
-      if (ax === null) return;
-      const dx = e.changedTouches[0].clientX - ax;
-      if (Math.abs(dx) > 50) dx < 0 ? goAward(ai + 1) : goAward(ai - 1);
-      ax = null;
+    if (canHover) shelf.addEventListener("mouseleave", () => { if (!scrolls()) pickAward(-1); });
+    // swipe layout: whichever trophy is in the middle is the selected one
+    let awTick = false, awTouched = false; // nothing gets selected before the visitor moves the shelf
+    ["pointerdown", "touchstart", "wheel", "keydown", "click"].forEach((ev) =>
+      shelf.addEventListener(ev, () => (awTouched = true), { passive: true }));
+    shelf.addEventListener("scroll", () => {
+      if (awTick || !awTouched) return;
+      awTick = true;
+      requestAnimationFrame(() => {
+        awTick = false;
+        if (!scrolls()) return;
+        const mid = shelf.scrollLeft + shelf.clientWidth / 2;
+        const dist = cups.map((c) => Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid));
+        pickAward(dist.indexOf(Math.min(...dist)));
+      });
+    }, { passive: true });
+    shelf.addEventListener("keydown", (e) => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      const next = (cups.indexOf(document.activeElement) + d + cups.length) % cups.length;
+      cups[next].focus({ preventScroll: scrolls() });
+      goAward(next);
+    });
+    // swipe layout: open on the middle of the shelf (or on the selected trophy after a rotate)
+    const centreShelf = () => {
+      if (!scrolls()) return;
+      const c = cups[ai < 0 ? Math.floor(cups.length / 2) : ai];
+      shelf.scrollLeft = c.offsetLeft + c.offsetWidth / 2 - shelf.clientWidth / 2;
+    };
+    centreShelf();
+    let awW = window.innerWidth;
+    window.addEventListener("resize", () => {
+      if (window.innerWidth === awW) return; // ignore mobile address-bar height changes
+      awW = window.innerWidth;
+      centreShelf();
     });
 
-    paintAward();
   }
 
   /* ---------- V5 team statistics ----------
