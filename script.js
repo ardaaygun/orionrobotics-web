@@ -290,10 +290,10 @@
       { name: "Tournament Finalists", team: "63800A", program: "VEX V5", game: "Turning Point", season: "2018 – 2019",
         event: "VRC Turning Point Turkey Final" },
       { name: "Tournament Champions", team: "63800A", program: "VEX V5", game: "In The Zone", season: "2017 – 2018",
-        event: "German Masters" },
+        event: "German Masters, Berlin, Germany" },
       // 1st in the event's Robot Skills standings (40 driver + 20 programming); not in its awards list
       { name: "Robot Skills Champion", team: "63800A", program: "VEX V5", game: "In The Zone", season: "2017 – 2018",
-        event: "German Masters, 60 puanla birinci" },
+        event: "German Masters, Berlin, Germany" },
     ];
 
     const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
